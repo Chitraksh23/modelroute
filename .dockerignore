@@ -1,0 +1,9 @@
+node_modules
+.git
+.venv
+.env*
+dist
+*.sqlite*
+**/__pycache__
+.cache
+*.onnx

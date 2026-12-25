@@ -1,0 +1,26 @@
+[
+  {
+    "id": "swift",
+    "name": "SmolLM2 135M",
+    "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "role": "Quick replies",
+    "color": "#118578",
+    "size": "137 MB"
+  },
+  {
+    "id": "core",
+    "name": "SmolLM2 360M",
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "role": "Longer prompts",
+    "color": "#8172e6",
+    "size": "365 MB"
+  },
+  {
+    "id": "code",
+    "name": "Qwen2.5 Coder",
+    "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+    "role": "Code & SQL",
+    "color": "#ef9b48",
+    "size": "639 MB"
+  }
+]

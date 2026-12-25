@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+.env*
+!.env.example
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
+*.onnx
+.DS_Store

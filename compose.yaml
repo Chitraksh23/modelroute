@@ -1,0 +1,51 @@
+services:
+  gateway:
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+    environment:
+      MR_API_KEY: ${MR_API_KEY:?set MR_API_KEY}
+      DATABASE_URL: postgresql://modelroute:${POSTGRES_PASSWORD:?set an alphanumeric password}@db/modelroute
+      REDIS_URL: redis://cache:6379
+      OTEL_SERVICE_NAME: modelroute
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+    volumes:
+      - models:/app/node_modules/@huggingface/transformers/.cache
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: modelroute
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "modelroute"]
+      interval: 3s
+      retries: 20
+  cache:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server","--save","","--appendonly","no"]
+    healthcheck:
+      test: ["CMD","valkey-cli","ping"]
+      interval: 3s
+  jaeger:
+    image: jaegertracing/all-in-one:1.65.0
+    ports: ["127.0.0.1:16686:16686"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD}
+    volumes:
+      - ./ops/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/dashboard.json:/dashboards/modelroute.json:ro
+volumes:
+  db:
+  models:

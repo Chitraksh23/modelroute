@@ -1,0 +1,29 @@
+{
+  "name": "modelroute",
+  "version": "1.0.0",
+  "description": "Local model routing and inference observability",
+  "scripts": {
+    "test": "node --test tests/router.test.mjs",
+    "build": "tsc && vite build --base=./ && node prepare.mjs",
+    "dev": "npm run build && vite preview --host 127.0.0.1",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "Chitraksh23",
+  "type": "module",
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@huggingface/transformers": "3.7.6",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
